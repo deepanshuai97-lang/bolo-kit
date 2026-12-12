@@ -4,7 +4,9 @@
 
 बोलो किट: सस्ते Android फ़ोन के लिए बिना इंटरनेट हिंदी में सुनना और बोलना।
 
-> Status: first version (0.1.0). The library code compiles and its tests pass. It has **not yet been run on a phone or phone simulator**; see [Test results](#test-results).
+> Status: first version (0.1.0). It builds, its tests pass, and the demo app runs on a 3 GB phone simulator. It has not yet been tested on a real phone; see [Test results](#test-results).
+
+**Try it:** download `bolokit-demo.apk` from the [Releases page](../../releases) and follow [TRY-ON-YOUR-PHONE.md](TRY-ON-YOUR-PHONE.md).
 
 ## Who it is for
 
@@ -72,12 +74,14 @@ If the phone's Hindi voice is not downloaded, `speaker.status` is `NEEDS_VOICE_D
 | Unit tests (13: text reading, model unpacking, zip safety, WAV reading, splitting long text) | Cloud computer | 12 pass, 1 needs a model (below) |
 | Load a small Vosk model (English, 68 MB unpacked) | Cloud computer, 4 CPU cores | Loaded in 0.34 s; app memory rose by about 130 MB (92 → 221 MB, peak 231 MB) |
 | Process 10 s of audio | Cloud computer | 0.42 s |
-| Hindi model on a 3 GB phone simulator | GitHub Actions (see below) | **Not run yet** |
+| Demo app with the Hindi model, 3 GB phone simulator (Android 10) | GitHub Actions, Dec 12 2026 | Opened in 0.6 s; Hindi model unpacked and loaded in 2.0 s on first run; app memory 180 MB; no crash |
+| Same, 4 GB phone simulator (Android 10) | GitHub Actions, Dec 12 2026 | Opened in 0.6 s; model ready in 2.0 s; app memory 177 MB |
+| Listening accuracy with real Hindi speech | | **Not tested yet** (the simulator has no microphone input) |
 | Hindi model on a real 3 to 4 GB phone | | **Not run yet** |
 
-The cloud computer numbers come from an English model of the same small size, because the Hindi model could not be downloaded there. A computer is several times faster than a budget phone, so treat these as a lower bound. Vosk's makers say small models need about 300 MB of memory while running, which fits within a 3 GB phone.
+The cloud computer numbers come from an English model of the same small size. The simulator numbers use the real Hindi model. A simulator on a fast computer is quicker than a budget phone, so real phones will take longer to load.
 
-The workflow in `.github/workflows/phone-test.yml` builds the demo and runs it on phone simulators with 3 GB and 4 GB of memory, recording load time and memory. GitHub runs it for free on public projects. Results will be added here after the first run.
+The workflow in `.github/workflows/phone-test.yml` builds the demo and runs it on phone simulators with 3 GB and 4 GB of memory on every change, recording load time and memory. GitHub runs it for free on public projects.
 
 You can also test on any Android phone connected by USB: `./gradlew :demo:assembleDebug && ./tools/emulator-check.sh`.
 
