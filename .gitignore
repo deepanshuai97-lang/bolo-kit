@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+demo/src/main/assets/*.zip
+tools/desktop-check/build/
+tools/desktop-check/.gradle/
+tools/desktop-check/work/

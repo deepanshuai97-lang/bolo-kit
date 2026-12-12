@@ -1,0 +1,76 @@
+# Builds Bolo Kit and tests the demo on a phone simulator with 3 GB of memory.
+# Free on GitHub for public projects; private projects use the free monthly allowance.
+name: Build and phone test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Check the library code and run unit tests
+        working-directory: tools/desktop-check
+        run: ../../gradlew test
+      - name: Build the demo app
+        run: ./gradlew :demo:assembleDebug -PwithX86
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bolokit-demo-apk
+          path: demo/build/outputs/apk/debug/demo-debug.apk
+          retention-days: 7
+      # Puts the app file on the project's Releases page, so it can be downloaded
+      # straight to a phone. In a private project only its owner can see it.
+      - name: Publish the demo app file
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp demo/build/outputs/apk/debug/demo-debug.apk bolokit-demo.apk
+          gh release create "trial-${{ github.run_number }}" bolokit-demo.apk \
+            --target "$GITHUB_SHA" --prerelease --title "Bolo Kit demo (trial ${{ github.run_number }})" \
+            --notes "Demo app for trying Bolo Kit on an Android phone."
+
+  phone-test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ram: [3072M, 4096M]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bolokit-demo-apk
+          path: demo/build/outputs/apk/debug
+      - name: Turn on hardware speed-up for the simulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on a ${{ matrix.ram }} phone simulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          target: default
+          ram-size: ${{ matrix.ram }}
+          disable-animations: true
+          script: ./tools/emulator-check.sh phone-test-${{ matrix.ram }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-test-${{ matrix.ram }}
+          path: phone-test-${{ matrix.ram }}.txt

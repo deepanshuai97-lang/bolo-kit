@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bolo Kit Demo</string>
+    <string name="listen">Tap and speak Hindi</string>
+    <string name="stop">Stop</string>
+    <string name="speak">Read aloud</string>
+    <string name="hint">Type Hindi text to hear it</string>
+    <string name="loading_model">Getting the Hindi model ready (first time only)…</string>
+    <string name="ready">Ready. Works without internet.</string>
+    <string name="listening">Listening…</string>
+    <string name="need_mic">Please allow the microphone to use listening.</string>
+    <string name="voice_missing">The phone\'s Hindi voice is not downloaded. Tap Read aloud to open voice settings.</string>
+    <string name="voice_unsupported">This phone has no Hindi voice for reading aloud.</string>
+    <string name="model_missing">The Hindi model is missing from this build. See the README.</string>
+    <string name="default_text">नमस्ते! मैं बोलो किट हूँ। मैं बिना इंटरनेट के हिंदी बोल और सुन सकता हूँ।</string>
+</resources>

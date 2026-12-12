@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">बोलो किट डेमो</string>
+    <string name="listen">टैप करें और हिंदी में बोलें</string>
+    <string name="stop">रोकें</string>
+    <string name="speak">पढ़कर सुनाएँ</string>
+    <string name="hint">सुनने के लिए हिंदी लिखें</string>
+    <string name="loading_model">हिंदी मॉडल तैयार हो रहा है (सिर्फ पहली बार)…</string>
+    <string name="ready">तैयार है। बिना इंटरनेट के चलता है।</string>
+    <string name="listening">सुन रहा हूँ…</string>
+    <string name="need_mic">सुनने के लिए माइक्रोफ़ोन की अनुमति दें।</string>
+    <string name="voice_missing">फ़ोन की हिंदी आवाज़ डाउनलोड नहीं है। आवाज़ सेटिंग खोलने के लिए \"पढ़कर सुनाएँ\" दबाएँ।</string>
+    <string name="voice_unsupported">इस फ़ोन में पढ़कर सुनाने के लिए हिंदी आवाज़ नहीं है।</string>
+    <string name="model_missing">इस बिल्ड में हिंदी मॉडल नहीं है। README देखें।</string>
+</resources>
